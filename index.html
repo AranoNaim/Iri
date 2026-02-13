@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para Irina 🤎</title>
+
+<style>
+body {
+    font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+    background: linear-gradient(135deg, #d7c2ad, #b08968);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+}
+
+.container {
+    background: #f5ebe0;
+    padding: 30px;
+    border-radius: 25px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+    width: 340px;
+}
+
+h1 {
+    text-align: center;
+    font-size: 22px;
+    color: #6f4e37;
+    margin-bottom: 5px;
+}
+
+.subtitle {
+    text-align: center;
+    font-size: 14px;
+    color: #8d6e63;
+    margin-bottom: 5px;
+}
+
+.notice {
+    text-align: center;
+    font-size: 12px;
+    color: #a1887f;
+    margin-bottom: 20px;
+}
+
+input {
+    width: 100%;
+    padding: 12px;
+    margin: 8px 0;
+    border-radius: 12px;
+    border: 1px solid #d6ccc2;
+    font-size: 16px;
+    background-color: #fffaf3;
+    text-align: center;
+}
+
+button {
+    width: 100%;
+    padding: 14px;
+    border-radius: 15px;
+    border: none;
+    background: #6f4e37;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    margin-top: 10px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #5c4033;
+}
+
+.clear-btn {
+    background: #b08968;
+}
+
+.clear-btn:hover {
+    background: #9c6f4f;
+}
+
+.result-section {
+    margin-top: 20px;
+    background: #ede0d4;
+    padding: 15px;
+    border-radius: 15px;
+    font-size: 14px;
+    color: #4e342e;
+}
+
+.total {
+    margin-top: 15px;
+    text-align: center;
+    font-size: 20px;
+    font-weight: bold;
+    color: #3e2723;
+}
+
+.signature {
+    margin-top: 18px;
+    text-align: center;
+    font-size: 10px;
+    color: #a1887f;
+    opacity: 0.7;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>Para Irina 🤎</h1>
+    <div class="subtitle">Calculadora de Insulina</div>
+    <div class="notice">Importante: solo 2 decimales</div>
+
+    <input type="number" step="0.01" id="glucosa" placeholder="Glucosa actual">
+    <input type="number" step="0.01" id="carbs" placeholder="Carbohidratos (g)">
+    <input type="number" step="0.01" id="grasas" placeholder="Grasas (g)">
+    <input type="number" step="0.01" id="proteinas" placeholder="Proteínas (g)">
+
+    <button onclick="calcular()">Calcular dosis</button>
+    <button class="clear-btn" onclick="limpiar()">Limpiar</button>
+
+    <div class="result-section" id="detalles" style="display:none;">
+        <div id="glucosaRes"></div>
+        <div id="comidaRes"></div>
+        <div class="total" id="resultadoFinal"></div>
+    </div>
+
+    <div class="signature">
+        Hecho con amor por Naim ®
+    </div>
+</div>
+
+<script>
+function calcular() {
+    let glucosa = parseFloat(document.getElementById("glucosa").value) || 0;
+    let carbs = parseFloat(document.getElementById("carbs").value) || 0;
+    let grasas = parseFloat(document.getElementById("grasas").value) || 0;
+    let proteinas = parseFloat(document.getElementById("proteinas").value) || 0;
+
+    let correccionGlucosa = 0;
+
+    if (glucosa > 110) {
+        correccionGlucosa = (glucosa - 90) / 45;
+    }
+
+    let correccionCarbs = carbs / 10;
+    let correccionGrasasProteinas = ((grasas * 9) + (proteinas * 4)) / 100;
+
+    let correccionComida = correccionCarbs + correccionGrasasProteinas;
+    let total = correccionGlucosa + correccionComida;
+
+    document.getElementById("detalles").style.display = "block";
+
+    document.getElementById("glucosaRes").innerHTML =
+        "Corrección por glucosa: " + correccionGlucosa.toFixed(2) + " U";
+
+    document.getElementById("comidaRes").innerHTML =
+        "Corrección por comida: " + correccionComida.toFixed(2) + " U";
+
+    document.getElementById("resultadoFinal").innerHTML =
+        "Total sugerido: " + total.toFixed(2) + " U 💉";
+}
+
+function limpiar() {
+    document.getElementById("glucosa").value = "";
+    document.getElementById("carbs").value = "";
+    document.getElementById("grasas").value = "";
+    document.getElementById("proteinas").value = "";
+    document.getElementById("detalles").style.display = "none";
+}
+</script>
+
+</body>
+</html>
